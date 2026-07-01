@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+scikit-learn
+joblib
+nltk
+pandas
+numpy
+python-multipart
+python-jose
+passlib
+bcrypt
+reportlab
+emails

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AI Finance Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a5f 0%, #2c7bb6 100%); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center py-12 px-4">
+
+    <div class="w-full max-w-md">
+
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <span class="text-blue-800 font-bold text-2xl">AI</span>
+            </div>
+            <h1 class="text-white font-bold text-2xl">AI Finance Analyzer</h1>
+            <p class="text-blue-200 text-sm mt-1">Powered by Machine Learning</p>
+        </div>
+
+        <!-- Card -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+
+            <!-- Tabs -->
+            <div class="flex">
+                <button id="loginTab"
+                    onclick="showTab('login')"
+                    class="flex-1 py-4 text-center font-semibold text-blue-800 border-b-2 border-blue-800 bg-blue-50">
+                    Login
+                </button>
+                <button id="registerTab"
+                    onclick="showTab('register')"
+                    class="flex-1 py-4 text-center font-semibold text-gray-400 border-b-2 border-gray-200 hover:text-blue-800 transition">
+                    Register
+                </button>
+            </div>
+
+            <div class="p-8">
+
+                <!-- Alert -->
+                <div id="alert" class="hidden mb-4 p-4 rounded-lg text-sm font-medium"></div>
+
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Welcome Back!</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input id="loginEmail" type="email" placeholder="you@example.com"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input id="loginPassword" type="password" placeholder="••••••••"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <button onclick="handleLogin()"
+                            class="w-full bg-blue-800 text-white py-3 rounded-xl font-semibold hover:bg-blue-900 transition shadow-lg mt-2">
+                            🔐 Login
+                        </button>
+                    </div>
+                    <p class="text-center text-gray-500 text-sm mt-6">
+                        Don't have an account?
+                        <a onclick="showTab('register')" class="text-blue-800 font-semibold cursor-pointer hover:underline">Register here</a>
+                    </p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Create Account</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input id="regName" type="text" placeholder="John Doe"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input id="regEmail" type="email" placeholder="you@example.com"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input id="regPassword" type="password" placeholder="••••••••"
+                                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                        <button onclick="handleRegister()"
+                            class="w-full bg-blue-800 text-white py-3 rounded-xl font-semibold hover:bg-blue-900 transition shadow-lg mt-2">
+                            🚀 Create Account
+                        </button>
+                    </div>
+                    <p class="text-center text-gray-500 text-sm mt-6">
+                        Already have an account?
+                        <a onclick="showTab('login')" class="text-blue-800 font-semibold cursor-pointer hover:underline">Login here</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="text-center text-blue-200 text-sm mt-6">
+            <a href="index.html" class="hover:text-white transition">← Back to Home</a>
+        </p>
+    </div>
+
+    <script>
+        const API = "http://127.0.0.1:8000";
+
+        function showTab(tab) {
+            const loginForm = document.getElementById("loginForm");
+            const registerForm = document.getElementById("registerForm");
+            const loginTab = document.getElementById("loginTab");
+            const registerTab = document.getElementById("registerTab");
+            hideAlert();
+
+            if (tab === "login") {
+                loginForm.classList.remove("hidden");
+                registerForm.classList.add("hidden");
+                loginTab.classList.add("text-blue-800", "border-blue-800", "bg-blue-50");
+                loginTab.classList.remove("text-gray-400", "border-gray-200");
+                registerTab.classList.add("text-gray-400", "border-gray-200");
+                registerTab.classList.remove("text-blue-800", "border-blue-800", "bg-blue-50");
+            } else {
+                registerForm.classList.remove("hidden");
+                loginForm.classList.add("hidden");
+                registerTab.classList.add("text-blue-800", "border-blue-800", "bg-blue-50");
+                registerTab.classList.remove("text-gray-400", "border-gray-200");
+                loginTab.classList.add("text-gray-400", "border-gray-200");
+                loginTab.classList.remove("text-blue-800", "border-blue-800", "bg-blue-50");
+            }
+        }
+
+        function showAlert(msg, type) {
+            const alert = document.getElementById("alert");
+            alert.className = `mb-4 p-4 rounded-lg text-sm font-medium ${
+                type === "success"
+                    ? "bg-green-100 text-green-800 border border-green-200"
+                    : "bg-red-100 text-red-800 border border-red-200"
+            }`;
+            alert.textContent = msg;
+            alert.classList.remove("hidden");
+        }
+
+        function hideAlert() {
+            document.getElementById("alert").classList.add("hidden");
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+
+            if (!email || !password) {
+                showAlert("Please fill in all fields!", "error");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/auth/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem("token", data.token);
+                    localStorage.setItem("user", JSON.stringify(data.user));
+                    showAlert("Login successful! Redirecting...", "success");
+                    setTimeout(() => window.location.href = "loan.html", 1000);
+                } else {
+                    showAlert(data.detail || "Login failed!", "error");
+                }
+            } catch (err) {
+                showAlert("Server error! Make sure backend is running.", "error");
+            }
+        }
+
+        async function handleRegister() {
+            const full_name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const password = document.getElementById("regPassword").value.trim();
+
+            if (!full_name || !email || !password) {
+                showAlert("Please fill in all fields!", "error");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API}/auth/register`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ full_name, email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showAlert("Registration successful! Please login.", "success");
+                    setTimeout(() => showTab("login"), 1500);
+                } else {
+                    showAlert(data.detail || "Registration failed!", "error");
+                }
+            } catch (err) {
+                showAlert("Server error! Make sure backend is running.", "error");
+            }
+        }
+
+        // Check if redirected to register
+        if (window.location.hash === "#register") {
+            showTab("register");
+        }
+
+        // Redirect if already logged in
+        if (localStorage.getItem("token")) {
+            window.location.href = "loan.html";
+        }
+    </script>
+
+</body>
+</html>
